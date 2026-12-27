@@ -41,7 +41,7 @@ This installs into Qt's own generic plugin directory, so no `QT_PLUGIN_PATH` is
 needed.
 
 Other setups, including AppImage, Windows, macOS and custom install paths, are
-covered in [INSTALL](INSTALL).
+covered in [INSTALL](INSTALL.md).
 
 ## Run
 
