@@ -1,3 +1,6 @@
+// Copyright (C) 2024-2026 Jelte Kruisberg
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 #include "pagebrowser.h"
 #include "mupdf.h"
 #include "config.h"

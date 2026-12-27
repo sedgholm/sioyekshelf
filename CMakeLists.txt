@@ -1,3 +1,6 @@
+# Copyright (C) 2024-2026 Jelte Kruisberg
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 cmake_minimum_required(VERSION 3.22)
 
 project(sioyekshelf

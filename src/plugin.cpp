@@ -1,7 +1,7 @@
 // SioyekShelfPlugin
 //
-// Yn it finster page-thumbnails en library browser foar sioyek.
-// Ynlaad as in Qt generic plugin.
+// Copyright (C) 2024-2026 Jelte Kruisberg
+// SPDX-License-Identifier: GPL-3.0-or-later
 //
 // Reference: https://github.com/ahrm/sioyek
 
