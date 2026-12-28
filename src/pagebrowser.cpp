@@ -255,6 +255,7 @@ void ThumbDelegate::paint(QPainter *painter,
                           const QStyleOptionViewItem &option,
                           const QModelIndex &index) const
 {
+	// NOTE: hard-coded colors. maybe replace with a configurable palette later
     painter->save();
     painter->setRenderHint(QPainter::SmoothPixmapTransform);
 
@@ -315,7 +316,7 @@ ThumbView::ThumbView(QWidget *parent, int pages, int currentPage,
     setSpacing(0);
     setFrameShape(NoFrame);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    setStyleSheet("QListView{background:#202124;color:#ddd;}");
+    setStyleSheet("QListView{background:#000000;color:#ddd;}");
     setGridSize(QSize(tileWidth + kPad * 2,
                       static_cast<int>(tileWidth * aspect) + kLabelHeight + kPad * 2));
 

@@ -382,6 +382,7 @@ void LibraryDelegate::paint(QPainter *painter,
                             const QStyleOptionViewItem &option,
                             const QModelIndex &index) const
 {
+	// NOTE: hard-coded colors. maybe replace with a configurable palette later
     painter->save();
     painter->setRenderHint(QPainter::SmoothPixmapTransform);
     painter->setRenderHint(QPainter::Antialiasing);
