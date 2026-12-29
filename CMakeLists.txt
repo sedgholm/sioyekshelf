@@ -18,33 +18,39 @@ include(GNUInstallDirs)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 
-find_package(PkgConfig QUIET)
-if(PkgConfig_FOUND)
-    pkg_check_modules(MUPDF QUIET IMPORTED_TARGET mupdf)
-endif()
+find_package(unofficial-libmupdf CONFIG QUIET)
 
-if(NOT TARGET PkgConfig::MUPDF)
-    find_path(MUPDF_INCLUDE_DIR NAMES mupdf/fitz.h)
-    find_library(MUPDF_LIBRARY NAMES mupdf libmupdf)
-    set(MUPDF_EXTRA_LIBRARIES "" CACHE STRING
-        "Extra libraries to link alongside MuPDF")
-    if(NOT MUPDF_INCLUDE_DIR OR NOT MUPDF_LIBRARY)
-        message(FATAL_ERROR
-            "MuPDF not found. Install it with pkg-config, or set "
-            "MUPDF_INCLUDE_DIR and MUPDF_LIBRARY.")
-    endif()
-    add_library(ShelfMuPDF UNKNOWN IMPORTED)
-    set_target_properties(ShelfMuPDF PROPERTIES
-        IMPORTED_LOCATION "${MUPDF_LIBRARY}"
-        INTERFACE_INCLUDE_DIRECTORIES "${MUPDF_INCLUDE_DIR}"
-    )
-    if(MUPDF_EXTRA_LIBRARIES)
-        set_property(TARGET ShelfMuPDF APPEND PROPERTY
-            INTERFACE_LINK_LIBRARIES "${MUPDF_EXTRA_LIBRARIES}")
-    endif()
-    set(SHELF_MUPDF ShelfMuPDF)
+if(TARGET unofficial::libmupdf::libmupdf)
+    set(SHELF_MUPDF unofficial::libmupdf::libmupdf)
 else()
-    set(SHELF_MUPDF PkgConfig::MUPDF)
+    find_package(PkgConfig QUIET)
+    if(PkgConfig_FOUND)
+        pkg_check_modules(MUPDF QUIET IMPORTED_TARGET mupdf)
+    endif()
+
+    if(TARGET PkgConfig::MUPDF)
+        set(SHELF_MUPDF PkgConfig::MUPDF)
+    else()
+        find_path(MUPDF_INCLUDE_DIR NAMES mupdf/fitz.h)
+        find_library(MUPDF_LIBRARY NAMES mupdf libmupdf)
+        set(MUPDF_EXTRA_LIBRARIES "" CACHE STRING
+            "Extra libraries to link alongside MuPDF")
+        if(NOT MUPDF_INCLUDE_DIR OR NOT MUPDF_LIBRARY)
+            message(FATAL_ERROR
+                "MuPDF not found. Install it with pkg-config or vcpkg, "
+                "or set MUPDF_INCLUDE_DIR and MUPDF_LIBRARY.")
+        endif()
+        add_library(ShelfMuPDF UNKNOWN IMPORTED)
+        set_target_properties(ShelfMuPDF PROPERTIES
+            IMPORTED_LOCATION "${MUPDF_LIBRARY}"
+            INTERFACE_INCLUDE_DIRECTORIES "${MUPDF_INCLUDE_DIR}"
+        )
+        if(MUPDF_EXTRA_LIBRARIES)
+            set_property(TARGET ShelfMuPDF APPEND PROPERTY
+                INTERFACE_LINK_LIBRARIES "${MUPDF_EXTRA_LIBRARIES}")
+        endif()
+        set(SHELF_MUPDF ShelfMuPDF)
+    endif()
 endif()
 
 qt_add_plugin(sioyekshelf
