@@ -17,7 +17,7 @@ packages are not.
 | Key | Action |
 |-----|--------|
 | `&` | Page thumbnail browser for the current document |
-| `b` | Library browser, folders and book covers |
+| `B` | Library browser, folders and book covers |
 
 Inside the library browser, Backspace goes up one folder. Defaults live in
 `config.h`.

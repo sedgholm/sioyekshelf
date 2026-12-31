@@ -9,7 +9,7 @@
 #endif
 
 #ifndef SIOYEK_SHELF_LIBRARY_KEY
-#define SIOYEK_SHELF_LIBRARY_KEY "b"
+#define SIOYEK_SHELF_LIBRARY_KEY "B"
 #endif
 
 #ifndef SIOYEK_SHELF_UP_KEY
