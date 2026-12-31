@@ -27,6 +27,8 @@
 #include <QKeyEvent>
 #include <QPointer>
 #include <QTimer>
+#include <QLabel>
+#include <QToolTip>
 #include <QLoggingCategory>
 
 Q_LOGGING_CATEGORY(lcShelf, "sioyekshelf")
@@ -126,6 +128,20 @@ private:
             return true;
         }
         return widget->metaObject()->indexOfMethod("get_json_state()") != -1;
+    }
+
+    // Short message over the sioyek window, gone after a few seconds
+    void showNotice(const QString &text)
+    {
+        auto *label = new QLabel(text, m_host);
+        label->setPalette(QToolTip::palette());
+        label->setAutoFillBackground(true);
+        label->setMargin(8);
+        label->adjustSize();
+        label->move(12, 12);
+        label->show();
+        label->raise();
+        QTimer::singleShot(4000, label, &QObject::deleteLater);
     }
 
     static QString macroArg(QString value)
@@ -304,6 +320,7 @@ private:
 
         if (!info.ok) {
             qCDebug(lcShelf) << "not showing thumbnails:" << info.error;
+            showNotice(QStringLiteral("No thumbnails: ") + info.error);
             return false;
         }
 
