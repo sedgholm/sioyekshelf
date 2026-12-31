@@ -748,7 +748,7 @@ bool extractCover(fz_context *ctx, const QString &path,
     const int pages = pageCount;
     bool result = false;
     if (opened && pages > 0) {
-        const int tries = isReflowable ? std::min(pages, 4) : 1;
+        const int tries = (isReflowable || comicArchive) ? std::min(pages, 4) : 1;
         for (int i = 0; i < tries && !result; ++i) {
             QImage img;
             if (renderPage(ctx, doc, i, width, img)
