@@ -415,9 +415,11 @@ void LibraryDelegate::paint(QPainter *painter,
         const QPixmap pixmap = index.data(Qt::DecorationRole).value<QPixmap>();
 
         if (!pixmap.isNull()) {
-            const QPixmap scaled = pixmap.scaled(
-                box.size() * pixmap.devicePixelRatio(),
+            const qreal dpr = painter->device()->devicePixelRatioF();
+            QPixmap scaled = pixmap.scaled(
+                box.size() * dpr,
                 Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            scaled.setDevicePixelRatio(dpr);
             const QSize logical = scaled.size() / scaled.devicePixelRatio();
             box = QRect(box.x() + (box.width() - logical.width()) / 2,
                         box.bottom() - logical.height() + 1,

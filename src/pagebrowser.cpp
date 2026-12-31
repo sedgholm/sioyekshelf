@@ -272,9 +272,11 @@ void ThumbDelegate::paint(QPainter *painter,
     QRect box;
 
     if (!pixmap.isNull()) {
-        const QPixmap scaled = pixmap.scaled(
-            area.size() * pixmap.devicePixelRatio(),
+        const qreal dpr = painter->device()->devicePixelRatioF();
+        QPixmap scaled = pixmap.scaled(
+            area.size() * dpr,
             Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        scaled.setDevicePixelRatio(dpr);
         const QSize logical = scaled.size() / scaled.devicePixelRatio();
         box = QRect(area.x() + (area.width() - logical.width()) / 2,
                     area.y() + (area.height() - logical.height()) / 2,
